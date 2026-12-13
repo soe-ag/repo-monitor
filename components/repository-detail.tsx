@@ -120,6 +120,9 @@ export function RepositoryDetail({ repositoryId }: { repositoryId: string }) {
     }
   }, [repositoryId])
 
+  // Fetch on mount / when the repository changes; loadDetails sets loading
+  // state synchronously, which is intended here.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void loadDetails() }, [loadDetails])
 
   async function scanRepository() {

@@ -314,6 +314,9 @@ export function RepoHealthSetup() {
     if (pathname && pathname !== '/') return
     if (window.sessionStorage.getItem('repo-monitor-demo-mode') === 'true') {
       demoModeRef.current = true
+      // Hydrating demo-mode state from sessionStorage on mount; sessionStorage
+      // is only available client-side, so this cannot move into initial state.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDemoMode(true)
       setConnectionState(null)
       setRepositories(getDemoRepositories())
