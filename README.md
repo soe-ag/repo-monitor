@@ -16,10 +16,29 @@ Scans can target one repository, selected repositories, or all repositories. You
 
 ### Requirements
 
-- Node.js supported by the installed dependencies
+- Node.js 22.22.2 or newer
 - npm
 - A Convex account and development deployment
 - A GitHub PAT with access to the repositories you want to monitor
+
+### Dependency installation
+
+Install the exact dependency tree from the lockfile:
+
+```bash
+npm ci
+```
+
+The project requires `@vitejs/plugin-react` 6.3.1 or newer within the declared `^6.3.1` range. If npm reports an `ERESOLVE` involving `@rolldown/plugin-babel` and Babel, regenerate the lockfile with legacy peer resolution in an environment that can access the npm registry, then use that same setting for clean installs:
+
+```bash
+npm install --package-lock-only --legacy-peer-deps
+npm ci --legacy-peer-deps
+```
+
+Commit the regenerated `package-lock.json` so local installs and CI use the same dependency tree. Do not downgrade `@vitejs/plugin-react` to the older version in the existing lockfile.
+
+If npm reports `EALLOWREMOTE` while updating the lockfile, the environment is blocking a package download from `registry.npmjs.org`. npm flags such as `--omit=optional` cannot override that restriction; run the lockfile update in a registry-enabled environment or ask the environment administrator to allow the download. After the lockfile is regenerated, configure CI to run `npm ci --legacy-peer-deps` as well.
 
 ### Configure and run locally
 
@@ -43,10 +62,9 @@ npx convex env set TOKEN_ENCRYPTION_KEY "$(openssl rand -base64 32)"
 
 Keep a copy of this key. If it changes or is lost, stored tokens cannot be decrypted and you must reconnect your PAT. Tokens saved before encryption was added keep working and are encrypted the next time the connection is saved or refreshed.
 
-Install packages and start the frontend and Convex development server:
+After installing dependencies and configuring the environment, start the frontend and Convex development server:
 
 ```bash
-npm install
 npm run dev
 ```
 
